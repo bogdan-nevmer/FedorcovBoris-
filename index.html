@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вред курения | Проект по информатике</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background-color: #f4f6f8;
+            color: #2c3e50;
+            line-height: 1.6;
+        }
+
+        /* Шапка с фоном-картинкой */
+        header {
+            background: linear-gradient(rgba(44,62,80,0.75), rgba(44,62,80,0.75)),
+                        url('https://images.unsplash.com/photo-1527018601619-a508a2be00cd?w=1600') center/cover;
+            color: #fff;
+            text-align: center;
+            padding: 100px 20px;
+        }
+
+        header h1 { font-size: 42px; margin-bottom: 10px; letter-spacing: 1px; }
+        header p { font-size: 18px; opacity: 0.95; }
+
+        /* Навигация */
+        nav {
+            background-color: #fff;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav ul { list-style: none; display: flex; justify-content: center; flex-wrap: wrap; }
+
+        nav a {
+            display: block;
+            padding: 15px 25px;
+            text-decoration: none;
+            color: #2c3e50;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        nav a:hover { background-color: #e74c3c; color: #fff; }
+
+        /* Контент */
+        main { max-width: 1000px; margin: 0 auto; padding: 30px 20px; }
+
+        section {
+            background: #fff;
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        h2 {
+            color: #e74c3c;
+            margin-bottom: 20px;
+            font-size: 28px;
+            border-left: 5px solid #e74c3c;
+            padding-left: 15px;
+        }
+
+        p { margin-bottom: 15px; }
+
+        /* Картинка внутри раздела */
+        .img-block {
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .img-block img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+        }
+
+        .img-block figcaption {
+            font-size: 14px;
+            color: #7f8c8d;
+            margin-top: 8px;
+            font-style: italic;
+        }
+
+        /* Галерея */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .gallery figure {
+            margin: 0;
+            overflow: hidden;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+            background: #fff;
+            transition: transform 0.3s;
+        }
+
+        .gallery figure:hover { transform: scale(1.03); }
+
+        .gallery img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .gallery figcaption {
+            padding: 10px;
+            text-align: center;
+            font-size: 14px;
+            color: #2c3e50;
+            font-weight: 600;
+        }
+
+        /* Список последствий */
+        ul.vred { list-style: none; }
+
+        ul.vred li {
+            padding: 12px 0 12px 45px;
+            position: relative;
+            border-bottom: 1px solid #ecf0f1;
+        }
+
+        ul.vred li::before {
+            content: "⚠";
+            position: absolute;
+            left: 10px;
+            color: #e74c3c;
+            font-size: 20px;
+        }
+
+        ul.vred li:last-child { border-bottom: none; }
+
+        /* Карточки с фактами */
+        .facts { display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; }
+
+        .fact-card {
+            flex: 1 1 200px;
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            color: #fff;
+            padding: 25px;
+            border-radius: 12px;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .fact-card:hover { transform: translateY(-5px); }
+        .fact-card .number { font-size: 36px; font-weight: bold; margin-bottom: 8px; }
+        .fact-card .text { font-size: 14px; }
+
+        /* Таблица */
+        table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+        th, td { padding: 12px; text-align: left; border-bottom: 1px solid #e0e0e0; }
+        th { background-color: #2c3e50; color: #fff; }
+        tr:nth-child(even) { background-color: #f9f9f9; }
+
+        /* Советы */
+        .sovet {
+            background: linear-gradient(135deg, #27ae60, #219150);
+            color: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+
+        .sovet strong { display: block; font-size: 18px; margin-bottom: 5px; }
+
+        footer {
+            background-color: #2c3e50;
+            color: #fff;
+            text-align: center;
+            padding: 25px;
+            margin-top: 20px;
+        }
+
+        footer p { opacity: 0.8; font-size: 14px; }
+
+        @media (max-width: 600px) {
+            header h1 { font-size: 30px; }
+            header { padding: 60px 15px; }
+            section { padding: 20px; }
+            nav a { padding: 12px 15px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Вред курения</h1>
+        <p>Курение — одна из самых опасных привычек человечества</p>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="#about">О проблеме</a></li>
+            <li><a href="#gallery">Галерея</a></li>
+            <li><a href="#vred">Последствия</a></li>
+            <li><a href="#facts">Факты</a></li>
+            <li><a href="#table">Сравнение</a></li>
+            <li><a href="#sovety">Советы</a></li>
+        </ul>
+    </nav>
+
+    <main>
+
+        <section id="about">
+            <h2>О проблеме</h2>
+            <p>
+                Курение табака — это вдыхание дыма от сгорания табака, которое содержит
+                более <strong>7000 химических веществ</strong>, из которых около
+                <strong>70 являются канцерогенами</strong>.
+            </p>
+            <p>
+                По данным ВОЗ, табак убивает более <strong>8 миллионов человек ежегодно</strong>.
+                Из них около 1,2 миллиона — некурящие, пострадавшие от вторичного дыма.
+            </p>
+            <p>
+                Никотин вызывает сильнейшую зависимость — сравнимую с зависимостью
+                от тяжёлых наркотиков. Именно поэтому людям так трудно бросить курить.
+            </p>
+
+            <figure class="img-block">
+                <img src="https://images.unsplash.com/photo-1512580257618-1c2c2c2c2c2c?w=800"
+                     alt="Сигарета крупным планом"
+                     onerror="this.src='https://via.placeholder.com/800x400/2c3e50/ffffff?text=Курение'">
+                <figcaption>Табачный дым содержит более 7000 химических веществ</figcaption>
+            </figure>
+        </section>
+
+        <section id="gallery">
+            <h2>Галерея</h2>
+            <p>Наглядные изображения, показывающие вред курения:</p>
+            <div class="gallery">
+                <figure>
+                    <img src="https://images.unsplash.com/photo-1600182028062-6d4be1a8e1e5?w=600"
+                         alt="Разбитая сигарета"
+                         onerror="this.src='https://via.placeholder.com/400x300/e74c3c/fff?text=Отказ+от+курения'">
+                    <figcaption>Отказ от курения</figcaption>
+                </figure>
+                <figure>
+                    <img src="https://images.unsplash.com/photo-1527018601619-a508a2be00cd?w=600"
+                         alt="Дым"
+                         onerror="this.src='https://via.placeholder.com/400x300/2c3e50/fff?text=Табачный+дым'">
+                    <figcaption>Табачный дым</figcaption>
+                </figure>
+                <figure>
+                    <img src="https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=600"
+                         alt="Лёгкие"
+                         onerror="this.src='https://via.placeholder.com/400x300/c0392b/fff?text=Вред+для+лёгких'">
+                    <figcaption>Вред для лёгких</figcaption>
+                </figure>
+                <figure>
+                    <img src="https://images.unsplash.com/photo-1512069772995-ec65ed45afd6?w=600"
+                         alt="Здоровый образ жизни"
+                         onerror="this.src='https://via.placeholder.com/400x300/27ae60/fff?text=Здоровый+образ+жизни'">
+                    <figcaption>Здоровый образ жизни</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <section id="vred">
+            <h2>Последствия курения</h2>
+            <ul class="vred">
+                <li><strong>Рак лёгких</strong> — курение причина 85% случаев</li>
+                <li><strong>Болезни сердца</strong> — инфаркт, инсульт, ишемия</li>
+                <li><strong>Хронический бронхит</strong> и эмфизема лёгких</li>
+                <li><strong>Рак гортани, ротовой полости, пищевода</strong></li>
+                <li><strong>Язва желудка</strong> и проблемы с ЖКТ</li>
+                <li><strong>Ухудшение зрения</strong> и катаракта</li>
+                <li><strong>Ранние морщины</strong> и преждевременное старение</li>
+                <li><strong>Проблемы с потенцией</strong> у мужчин</li>
+                <li><strong>Снижение иммунитета</strong></li>
+                <li><strong>Вред для окружающих</strong> — пассивное курение</li>
+            </ul>
+
+            <figure class="img-block">
+                <img src="https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=800"
+                     alt="Вред для организма"
+                     onerror="this.src='https://via.placeholder.com/800x400/c0392b/fff?text=Последствия+курения'">
+                <figcaption>Курение разрушает практически все системы организма</figcaption>
+            </figure>
+        </section>
+
+        <section id="facts">
+            <h2>Интересные факты</h2>
+            <div class="facts">
+                <div class="fact-card">
+                    <div class="number">8 млн</div>
+                    <div class="text">смертей в год по вине табака</div>
+                </div>
+                <div class="fact-card">
+                    <div class="number">7000</div>
+                    <div class="text">химических веществ в дыме</div>
+                </div>
+                <div class="fact-card">
+                    <div class="number">15</div>
+                    <div class="text">лет жизни теряет курильщик</div>
+                </div>
+                <div class="fact-card">
+                    <div class="number">10 сек</div>
+                    <div class="text">достаточно, чтобы никотин достиг мозга</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="table">
+            <h2>Курильщик vs Некурящий</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Показатель</th>
+                        <th>Курильщик</th>
+                        <th>Некурящий</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>Продолжительность жизни</td><td>На 10–15 лет меньше</td><td>Полная</td></tr>
+                    <tr><td>Риск рака лёгких</td><td>В 15–30 раз выше</td><td>Минимальный</td></tr>
+                    <tr><td>Риск инфаркта</td><td>В 2–4 раза выше</td><td>Низкий</td></tr>
+                    <tr><td>Состояние кожи</td><td>Ранние морщины</td><td>Здоровая</td></tr>
+                    <tr><td>Запах изо рта</td><td>Неприятный</td><td>Свежий</td></tr>
+                    <tr><td>Расходы в год</td><td>Значительные</td><td>0 рублей</td></tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="sovety">
+            <h2>Как бросить курить?</h2>
+            <div class="sovet">
+                <strong>1. Определите причину</strong>
+                Поймите, зачем вы курите — стресс, привычка, компания? Осознание — первый шаг.
+            </div>
+            <div class="sovet">
+                <strong>2. Назначьте дату</strong>
+                Выберите конкретный день и скажите об этом близким — они поддержат.
+            </div>
+            <div class="sovet">
+                <strong>3. Уберите всё, что напоминает</strong>
+                Пепельницы, зажигалки, сигареты — всё в мусор.
+            </div>
+            <div class="sovet">
+                <strong>4. Займитесь спортом</strong>
+                Физическая активность снижает тягу к никотину и улучшает настроение.
+            </div>
+            <div class="sovet">
+                <strong>5. Не сдавайтесь</strong>
+                Срыв — не провал. Большинство бросают курить не с первой попытки.
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Проект по информатике | Ученик 11 класса | 2025 год</p>
+        <p>Источник данных: Всемирная организация здравоохранения (ВОЗ)</p>
+    </footer>
+
+</body>
+</html>
